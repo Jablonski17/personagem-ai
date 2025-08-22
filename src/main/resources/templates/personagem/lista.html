@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Lista de Personagens</title>
+    <meta charset="UTF-8"/>
+    <style>
+        body {
+            background: #fff0f6 !important;
+            font-family: Arial, sans-serif !important;
+        }
+        h1 {
+            color: #43a047 !important;
+            text-align: center !important;
+        }
+        table {
+            background: #fce4ec !important;
+            border: 2px solid #43a047 !important;
+            border-radius: 10px !important;
+            margin: 40px auto 20px auto !important;
+            box-shadow: 0 2px 8px #e1bee7 !important;
+            width: 90% !important;
+            border-collapse: collapse !important;
+        }
+        th, td {
+            border: 1px solid #e91e63 !important;
+            padding: 10px !important;
+            text-align: left !important;
+        }
+        th {
+            background: #43a047 !important;
+            color: #fff !important;
+        }
+        td {
+            background: #fff !important;
+            color: #333 !important;
+        }
+        a {
+            display: block;
+            width: 180px;
+            margin: 20px auto;
+            text-align: center;
+            background: #e91e63 !important;
+            color: #fff !important;
+            text-decoration: none;
+            padding: 10px 0;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        a:hover {
+            background: #43a047 !important;
+        }
+    </style>
+</head>
+<body>
+<div class="flex justify-end p-4">
+    <div class="dropdown dropdown-end">
+        <label tabindex="0" class="btn btn-soft btn-ghost m-1">🌎</label>
+        <ul tabindex="0" class="dropdown-content menu p-2 shadow bg-base-100 rounded-box w-32">
+            <li><a href="?lang=pt_BR">🇧🇷 Português</a></li>
+            <li><a href="?lang=en_US">🏴 English</a></li>
+            <li><a href="?lang=es_ES">🇪🇸 Español</a></li>
+        </ul>
+    </div>
+</div>
+<h1>Personagens Criados</h1>
+<table border="1" cellpadding="8">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Espécie</th>
+            <th>Nível Inicial</th>
+            <th>Habilidade Especial</th>
+            <th>Bio</th>
+            <th>Data de Criação</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="p : ${personagens}">
+            <td th:text="${p.name}"></td>
+            <td th:text="${p.species}"></td>
+            <td th:text="${p.startingLevel}"></td>
+            <td th:text="${p.specialAbility}"></td>
+            <td th:text="${p.bio}"></td>
+            <td th:text="${p.creationDate}"></td>
+        </tr>
+    </tbody>
+</table>
+<a th:href="@{/personagem/novo}">Novo Personagem</a>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Novo Personagem</title>
+    <meta charset="UTF-8"/>
+    <style>
+        body {
+            background: #fff0f6 !important;
+            font-family: Arial, sans-serif !important;
+        }
+        h1 {
+            color: #43a047 !important;
+            text-align: center !important;
+        }
+        form {
+            background: #fce4ec !important;
+            border: 2px solid #43a047 !important;
+            border-radius: 10px !important;
+            max-width: 500px !important;
+            margin: 40px auto !important;
+            padding: 30px 40px !important;
+            box-shadow: 0 2px 8px #e1bee7 !important;
+        }
+        label {
+            color: #43a047 !important;
+            font-weight: bold !important;
+        }
+        input[type="text"], input[type="number"], input[type="date"], textarea, select {
+            width: 100% !important;
+            padding: 8px !important;
+            margin: 6px 0 12px 0 !important;
+            border: 1px solid #e91e63 !important;
+            border-radius: 4px !important;
+            box-sizing: border-box !important;
+            background: #fff !important;
+        }
+        button {
+            background: #e91e63 !important;
+            color: #fff !important;
+            border: none !important;
+            padding: 10px 22px !important;
+            border-radius: 5px !important;
+            font-size: 1em !important;
+            cursor: pointer !important;
+            transition: background 0.2s !important;
+        }
+        button:hover {
+            background: #43a047 !important;
+        }
+
+        form div > div[th\:errors] {
+            color: #e91e63 !important;
+            font-size: 0.95em !important;
+            margin-bottom: 8px !important;
+        }
+        .success-message {
+            color: #43a047 !important;
+            font-weight: bold !important;
+            margin-top: 15px !important;
+            text-align: center !important;
+        }
+    </style>
+</head>
+<body>
+<div class="flex justify-end p-4">
+    <div class="dropdown dropdown-end">
+        <label tabindex="0" class="btn btn-soft btn-ghost m-1">🌎</label>
+        <ul tabindex="0" class="dropdown-content menu p-2 shadow bg-base-100 rounded-box w-32">
+            <li><a href="?lang=pt_BR">🇧🇷 Português</a></li>
+            <li><a href="?lang=en_US">🏴 English</a></li>
+            <li><a href="?lang=es_ES">🇪🇸 Español</a></li>
+        </ul>
+    </div>
+</div>
+<h1>Novo Personagem</h1>
+<form th:action="@{/personagem/novo}" th:object="${personagem}" method="post">
+    <div>
+        <label>Nome:</label>
+        <input type="text" th:field="*{name}" maxlength="40" required/>
+        <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+    </div>
+    <div>
+        <label>Espécie:</label>
+        <select th:field="*{species}" required>
+            <option th:each="sp : ${speciesOptions}" th:value="${sp}" th:text="${sp}"></option>
+        </select>
+        <div th:if="${#fields.hasErrors('species')}" th:errors="*{species}"></div>
+    </div>
+    <div>
+        <label>Nível Inicial:</label>
+        <input type="number" th:field="*{startingLevel}" min="1" max="100" required/>
+        <div th:if="${#fields.hasErrors('startingLevel')}" th:errors="*{startingLevel}"></div>
+    </div>
+    <div>
+        <label>Habilidade Especial:</label>
+        <input type="text" th:field="*{specialAbility}" maxlength="60" required/>
+        <div th:if="${#fields.hasErrors('specialAbility')}" th:errors="*{specialAbility}"></div>
+    </div>
+    <div>
+        <label>Bio:</label>
+        <textarea th:field="*{bio}" maxlength="280"></textarea>
+        <div th:if="${#fields.hasErrors('bio')}" th:errors="*{bio}"></div>
+    </div>
+    <div>
+        <label>Data de Criação:</label>
+        <input type="date" th:field="*{creationDate}" required max="{{T(java.time.LocalDate).now()}}"/>
+        <div th:if="${#fields.hasErrors('creationDate')}" th:errors="*{creationDate}"></div>
+    </div>
+    <button type="submit">Salvar</button>
+    <div th:if="${param.success}" class="success-message">Personagem criado com sucesso!</div>
+</form>
+</body>
+</html>
